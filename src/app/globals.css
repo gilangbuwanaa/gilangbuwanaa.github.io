@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Ubah warna aplikasi hanya di sini */
+:root {
+  --bg: #ffffff;
+  --surface: #f4f6fa;
+  --fg: #172033;
+  --muted: #5b6578;
+  --line: #d9dee8;
+  --primary: #1f4fd8;
+  --on-primary: #ffffff;
+  --danger: #c22b2b;
+}
+.dark {
+  --bg: #101521;
+  --surface: #19202f;
+  --fg: #e8ecf4;
+  --muted: #9aa5b9;
+  --line: #2e384c;
+  --primary: #86a8ff;
+  --on-primary: #0e1730;
+  --danger: #ff8a8a;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-app), system-ui, sans-serif;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
