@@ -1,0 +1,20 @@
+export const education = {
+  program: "D4 Teknik Informatika",
+  period: "2022 - 2026",
+  school: "Universitas Logistik dan Bisnis Internasional",
+  city: "Bandung",
+};
+
+const photos = (name: string) => [1, 2, 3].map((n) => `/img/${name}${n}.png`);
+
+export const organizations = [
+  { id: "himatif", name: "HIMATIF", fullName: "Himpunan Mahasiswa Teknik Informatika", photos: photos("himatif") },
+  {
+    id: "ilbbec",
+    name: "ILBBEC",
+    fullName: "International Logistics & Business Baccalaureate English Centre",
+    photos: photos("ilbbec"),
+  },
+];
+
+export type Organization = (typeof organizations)[number];
