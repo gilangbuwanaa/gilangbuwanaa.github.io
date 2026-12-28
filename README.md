@@ -1,4 +1,4 @@
-# Next.js Skeleton
+[# Next.js Skeleton](https://github.com/gilangbuwanaa/nextskel)
 
 Template untuk memulai aplikasi SaaS atau website statis. Clone, atur konfigurasi, lalu kembangkan.
 
