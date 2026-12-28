@@ -3,18 +3,26 @@ import Image from "next/image";
 import { useCallback, useState } from "react";
 import { ChevronDown, MapPin, SquareArrowOutUpRight } from "lucide-react";
 import { education, organizations, type Organization } from "@/data/education";
+import { CertificateCards } from "./certificate-card";
 import { OrganizationModal } from "./org-modal";
+import { ResearchCards } from "./research-cards";
+import { ScrollPanel } from "./scrollpanel";
 
-const links = ["Research & Academic Works", "Certifications & Training"];
+const links = [
+  { id: "research", label: "Research & Academic Works", Cards: ResearchCards },
+  { id: "certificates", label: "Certifications & Training", Cards: CertificateCards },
+] as const;
+
+type Active = Organization | (typeof links)[number] | null;
 
 export function EducationView() {
   const [showOrgs, setShowOrgs] = useState(true);
-  const [active, setActive] = useState<Organization | null>(null);
+  const [active, setActive] = useState<Active>(null);
   const close = useCallback(() => setActive(null), []);
 
   return (
     <div className="mx-auto grid max-w-7xl gap-8 px-4 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1fr_24rem] lg:gap-16">
-      <div className="relative h-[70svh] overflow-hidden lg:h-auto">
+      <div className="relative h-[70svh] min-w-0 overflow-hidden lg:h-auto">
         <div className="absolute top-1/2 left-[42%] aspect-square w-[min(80%,34rem)] -translate-1/2">
           <Image
             src="/img/ulbi-blur.png"
@@ -30,7 +38,12 @@ export function EducationView() {
           preload
           className="object-contain object-bottom"
         />
-        {active && <OrganizationModal key={active.id} org={active} onClose={close} />}
+        {active && "photos" in active && <OrganizationModal key={active.id} org={active} onClose={close} />}
+        {active && "Cards" in active && (
+          <ScrollPanel key={active.id} label={active.label} onClose={close}>
+            <active.Cards />
+          </ScrollPanel>
+        )}
       </div>
 
       <section className="self-center pb-10">
@@ -75,13 +88,15 @@ export function EducationView() {
         )}
 
         <div className="mt-12 grid gap-3">
-          {links.map((label) => (
+          {links.map((link) => (
             <button
-              key={label}
+              key={link.id}
               type="button"
-              className="flex items-center justify-between gap-3 rounded border-2 border-line px-3 py-3 text-left text-sm uppercase hover:border-black/10 hover:font-medium"
+              onClick={() => setActive(active?.id === link.id ? null : link)}
+              aria-expanded={active?.id === link.id}
+              className={`flex items-center justify-between gap-3 rounded border-2 px-3 py-3 text-left text-sm uppercase hover:border-black/10 hover:font-medium ${active?.id === link.id ? "border-black/10" : "border-line"}`}
             >
-              {label} <SquareArrowOutUpRight className="size-5 shrink-0" aria-hidden />
+              {link.label} <SquareArrowOutUpRight className="size-5 shrink-0" aria-hidden />
             </button>
           ))}
         </div>
