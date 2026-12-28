@@ -4,7 +4,7 @@ export const socials = [
   {
     name: "LinkedIn",
     handle: "Gilang Andhika Buwana",
-    url: "https://linkedin.com/in/gilangandhikabuwana",
+    url: "https://linkedin.com/in/gilang-andhika-buwana",
     icon: "/img/linkedin.png",
   },
   { name: "Instagram", handle: "itsg.lang", url: "https://instagram.com/itsg.lang", icon: "/img/instagram.png" },
