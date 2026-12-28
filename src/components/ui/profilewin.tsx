@@ -11,7 +11,7 @@ const profileItems = [
 export function ProfileWin() {
   return (
     <WinCard
-      image="/img/pws-img.png"
+      image="/img/pws-img.webp"
       alt="Foto Gilang"
       subtitle={
         <>

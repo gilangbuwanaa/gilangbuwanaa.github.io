@@ -25,14 +25,14 @@ export function EducationView() {
       <div className="relative h-[70svh] min-w-0 overflow-hidden lg:h-auto">
         <div className="absolute top-1/2 left-[42%] aspect-square w-[min(80%,34rem)] -translate-1/2">
           <Image
-            src="/img/ulbi-blur.png"
+            src="/img/ulbi-blur.webp"
             alt=""
             fill
             className="animate-spin-slow object-contain motion-reduce:animate-none"
           />
         </div>
         <Image
-          src="/img/person-toga.png"
+          src="/img/person-toga.webp"
           alt="Gilang Andhika Buwana in graduation attire"
           fill
           preload
@@ -75,12 +75,7 @@ export function EducationView() {
                 className={`border-b-2 pb-1 ${active?.id === org.id ? "border-accent" : "border-transparent"}`}
               >
                 <span className="relative block aspect-video overflow-hidden rounded-md">
-                  <Image
-                    src={org.photos[0]}
-                    alt=""
-                    fill
-                    className="object-cover transition-transform hover:scale-105"
-                  />
+                  <Image src={org.thumb} alt="" fill className="object-cover transition-transform hover:scale-105" />
                 </span>
               </button>
             ))}

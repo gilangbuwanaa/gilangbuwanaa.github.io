@@ -4,7 +4,7 @@ import { socials } from "@/data/socials";
 export function SocialsCard() {
   return (
     <WinCard
-      image="/img/sws-img.png"
+      image="/img/sws-img.webp"
       alt="Foto Gilang"
       subtitle={
         <>

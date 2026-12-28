@@ -1,4 +1,4 @@
-// File: public/certificates/certN.pdf, pratinjau: public/img/certN.png
+// File: public/certificates/certN.pdf, pratinjau: public/img/certN.webp
 const titles = [
   "BNSP – Teknisi Muda Jaringan Komputer",
   "Database Design",
@@ -11,6 +11,6 @@ const titles = [
 
 export const certificates = titles.map((title, i) => ({
   title,
-  image: `/img/cert${i + 1}.png`,
+  image: `/img/cert${i + 1}.webp`,
   pdf: `/certificates/cert${i + 1}.pdf`,
 }));

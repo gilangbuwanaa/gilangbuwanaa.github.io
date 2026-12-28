@@ -25,7 +25,7 @@ export function HomeView() {
 
       <div className="relative h-112 lg:h-full">
         <Image
-          src="/img/home-bg-img.png"
+          src="/img/home-bg-img.webp"
           alt="Gilang Andhika Buwana"
           fill
           priority

@@ -20,6 +20,12 @@ export function OrganizationModal({ org, onClose }: { org: Organization; onClose
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose, total]);
 
+  useEffect(() => {
+    for (const step of [1, total - 1]) {
+      new window.Image().src = org.photos[(index + step) % total];
+    }
+  }, [index, total, org.photos]);
+
   const arrow = "grid size-10 place-items-center rounded-full border-2 border-fg hover:bg-fg hover:text-bg";
 
   return (
