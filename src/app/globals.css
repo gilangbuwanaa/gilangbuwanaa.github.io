@@ -3,12 +3,12 @@
 
 /* Ubah warna aplikasi hanya di sini */
 :root {
-  --bg: #ffffff;
+  --bg: #e3e4e9;
   --surface: #f4f6fa;
-  --fg: #172033;
+  --fg: #000000;
   --muted: #5b6578;
   --line: #d9dee8;
-  --primary: #1f4fd8;
+  --primary: #000000;
   --on-primary: #ffffff;
   --danger: #c22b2b;
 }
@@ -23,6 +23,11 @@
   --danger: #ff8a8a;
 }
 
+:root {
+  --glass: rgb(0 0 0 / 0.45);
+  --glass-tint: rgb(140 110 190 / 0.65);
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -33,8 +38,25 @@
   --color-on-primary: var(--on-primary);
   --color-danger: var(--danger);
   --font-sans: var(--font-app), system-ui, sans-serif;
+  --color-glass: var(--glass);
+  --color-glass-tint: var(--glass-tint);
 }
 body {
   background: var(--bg);
   color: var(--fg);
+}
+
+html[data-text="large"] {
+  font-size: 112.5%;
+}
+html[data-contrast="high"] {
+  --bg: #ffffff;
+  --line: #000000;
+}
+html[data-motion="reduce"] * {
+  transition: none !important;
+  animation: none !important;
+}
+html[data-motion="reduce"] .will-change-transform {
+  transform: none !important;
 }

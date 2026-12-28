@@ -20,8 +20,10 @@ Template untuk memulai aplikasi SaaS atau website statis. Clone, atur konfiguras
 
 ## Struktur
 
-    src/
-      app/             halaman dan REST API
-      components/ui/   komponen reusable
-      config/          nama aplikasi dan font
-      server/          auth, database, repository
+```
+src/
+  app/             halaman dan REST API
+  components/ui/   komponen reusable
+  config/          nama aplikasi dan font
+  server/          auth, database, repository
+```

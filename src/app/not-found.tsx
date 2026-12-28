@@ -1,11 +1,5 @@
-import Link from "next/link";
+import { StatusScreen } from "@/components/status-screen";
+
 export default function NotFound() {
-  return (
-    <p className="py-10">
-      Halaman tidak ditemukan.{" "}
-      <Link href="/" className="text-primary underline">
-        Kembali ke beranda
-      </Link>
-    </p>
-  );
+  return <StatusScreen code="404" />;
 }

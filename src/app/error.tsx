@@ -1,12 +1,15 @@
 "use client";
-import { Button } from "@/components/ui";
+import { pill, StatusScreen } from "@/components/status-screen";
 
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
-    <div className="grid justify-items-start gap-3 py-10">
-      <h1 className="text-xl font-semibold">Halaman gagal dimuat</h1>
-      <p className="text-muted">Periksa koneksi Anda, lalu coba lagi.</p>
-      <Button onClick={reset}>Coba lagi</Button>
-    </div>
+    <StatusScreen
+      code="500"
+      action={
+        <button type="button" onClick={reset} className={pill}>
+          Try again
+        </button>
+      }
+    />
   );
 }

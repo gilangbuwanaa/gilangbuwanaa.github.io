@@ -7,3 +7,7 @@ export * from "./table";
 export * from "./pagination";
 export * from "./toast";
 export * from "./spinner";
+export * from "./navbar";
+export * from "./homemenu";
+export * from "./profilewin";
+export * from "./adwin";
