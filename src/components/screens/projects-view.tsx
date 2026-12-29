@@ -22,17 +22,105 @@ function Cover({ project, className }: { project: Project; className: string }) 
 export function ProjectsView() {
   const [selected, setSelected] = useState<Project | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const track = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (selected && !dialog.current?.open) dialog.current?.showModal();
   }, [selected]);
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let frame = 0;
+    let position = 0;
+    let target = 0;
+    let drag: { x: number; scroll: number; lastX: number; time: number; speed: number } | null = null;
+    let moved = false;
+
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+    const step = () => {
+      position += (target - position) * (reduced ? 1 : 0.12);
+      el.scrollLeft = position;
+      frame = Math.abs(target - position) > 0.5 ? requestAnimationFrame(step) : 0;
+    };
+    const glideTo = (x: number) => {
+      target = Math.max(0, Math.min(x, el.scrollWidth - el.clientWidth));
+      if (!frame) {
+        position = el.scrollLeft;
+        frame = requestAnimationFrame(step);
+      }
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return stop();
+      const card = (e.target as Element).closest("article");
+      if (card && card.scrollHeight > card.clientHeight) return;
+      e.preventDefault();
+      glideTo((frame ? target : el.scrollLeft) + e.deltaY * (e.deltaMode === 1 ? 16 : 1));
+    };
+
+    const onDown = (e: PointerEvent) => {
+      stop();
+      moved = false;
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      drag = { x: e.clientX, scroll: el.scrollLeft, lastX: e.clientX, time: e.timeStamp, speed: 0 };
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!drag) return;
+      const distance = e.clientX - drag.x;
+      if (Math.abs(distance) > 5) moved = true;
+      if (!moved) return;
+      el.scrollLeft = drag.scroll - distance;
+      drag.speed = (e.clientX - drag.lastX) / Math.max(1, e.timeStamp - drag.time);
+      drag.lastX = e.clientX;
+      drag.time = e.timeStamp;
+    };
+    const onUp = (e: PointerEvent) => {
+      if (drag && moved && e.timeStamp - drag.time < 80) glideTo(el.scrollLeft - drag.speed * 200);
+      drag = null;
+    };
+    const onClick = (e: MouseEvent) => {
+      if (!moved) return;
+      e.preventDefault();
+      e.stopPropagation();
+      moved = false;
+    };
+    const noNativeDrag = (e: DragEvent) => e.preventDefault();
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("click", onClick, true);
+    el.addEventListener("dragstart", noNativeDrag);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    return () => {
+      stop();
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("pointerdown", onDown);
+      el.removeEventListener("click", onClick, true);
+      el.removeEventListener("dragstart", noNativeDrag);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+  }, []);
 
   const close = () => dialog.current?.close();
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
       <h1 className="sr-only">Projects</h1>
-      <div className="scrollbar-holo flex snap-x gap-6 overflow-x-auto px-1 py-4">
+      <div
+        ref={track}
+        tabIndex={0}
+        className="scrollbar-holo flex cursor-grab gap-6 overflow-x-auto overscroll-x-contain px-1 py-4 select-none active:cursor-grabbing pointer-coarse:snap-x"
+      >
         {projects.map((p) => (
           <div key={p.slug} id={p.slug} className="w-72 shrink-0 snap-start scroll-mt-4">
             <TiltCard max={5}>

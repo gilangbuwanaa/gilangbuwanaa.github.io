@@ -21,7 +21,7 @@ export function Navbar({ className, ...props }: HTMLAttributes<HTMLElement>) {
     >
       <div>
         <p className="text-2xl font-bold">PORTFOLIO</p>
-        <p>Porto v03.3.0</p>
+        <p>Porto v03.3.1</p>
       </div>
       <nav aria-label="Menu utama" className="grid grid-cols-4 gap-2 sm:flex sm:gap-8">
         {menus.map(({ href, label, icon: Icon }) => (
