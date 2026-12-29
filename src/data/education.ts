@@ -5,19 +5,19 @@ export const education = {
   city: "Bandung",
 };
 
-const photos = (name: string) => [1, 2, 3].map((n) => `/img/${name}${n}.webp`);
+const photos = (name: string) => [1, 2, 3].map((n) => `/img/education/organizations/${name}${n}.webp`);
 
 export const organizations = [
   {
     id: "himatif",
-    thumb: "/img/himatif1.webp",
+    thumb: "/img/education/organizations/himatif1.webp",
     name: "HIMATIF",
     fullName: "Himpunan Mahasiswa Teknik Informatika",
     photos: photos("himatif"),
   },
   {
     id: "ilbbec",
-    thumb: "/img/ilbbec1.webp",
+    thumb: "/img/education/organizations/ilbbec1.webp",
     name: "ILBBEC",
     fullName: "International Logistics & Business Baccalaureate English Centre",
     photos: photos("ilbbec"),

@@ -1,0 +1,27 @@
+/* Menghubungkan token ke utility Tailwind (bg-surface, text-fg, dst). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-danger: var(--danger);
+  --color-ink: var(--ink);
+  --color-on-glass: var(--on-glass);
+  --color-glass: var(--glass);
+  --color-glass-tint: var(--glass-tint);
+  --color-overlay: var(--overlay);
+  --color-accent: var(--accent);
+  --color-glow-violet: var(--glow-violet);
+  --color-glow-blue: var(--glow-blue);
+  --font-sans: var(--font-app), system-ui, sans-serif;
+  --animate-spin-slow: spin-slow 40s linear infinite;
+
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

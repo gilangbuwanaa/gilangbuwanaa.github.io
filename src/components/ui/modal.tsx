@@ -19,7 +19,7 @@ export function Modal({ open, onClose, title, children }: Props) {
       ref={ref}
       onClose={onClose}
       aria-labelledby={titleId}
-      className="m-auto w-[min(28rem,calc(100%-2rem))] rounded-xl border border-line bg-bg p-5 text-fg backdrop:bg-black/50"
+      className="m-auto w-[min(28rem,calc(100%-2rem))] rounded-xl border border-line bg-bg p-5 text-fg backdrop:bg-overlay"
     >
       <div className="mb-3 flex items-center justify-between gap-3">
         <h2 id={titleId} className="text-lg font-semibold">

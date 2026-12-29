@@ -1,4 +1,4 @@
-import { EducationView } from "@/components/screens/education-view";
+import { EducationView } from "@/components/education/education-view";
 
 export const metadata = { title: "Education ✧ Gilang Portofolio" };
 

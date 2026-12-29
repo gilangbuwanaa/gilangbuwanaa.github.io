@@ -1,0 +1,24 @@
+html[data-text="large"] {
+  font-size: 112.5%;
+}
+
+html[data-contrast="high"] {
+  --bg: #ffffff;
+  --line: #000000;
+  --muted: #000000;
+}
+
+html.dark[data-contrast="high"] {
+  --bg: #000000;
+  --line: #ffffff;
+  --muted: #ffffff;
+}
+
+html[data-motion="reduce"] * {
+  transition: none !important;
+  animation: none !important;
+}
+
+html[data-motion="reduce"] .will-change-transform {
+  transform: none !important;
+}

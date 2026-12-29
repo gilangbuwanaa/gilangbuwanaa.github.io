@@ -28,8 +28,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-        env:
-          NEXT_PUBLIC_APP_MODE: static
       - uses: actions/upload-pages-artifact@v4
         with:
           path: out

@@ -1,5 +1,5 @@
 "use client";
-import { pill, StatusScreen } from "@/components/status-screen";
+import { pill, StatusScreen } from "@/components/layout/status-screen";
 
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (

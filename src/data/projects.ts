@@ -1,4 +1,12 @@
-type Project = { slug: string; title: string; description: string; year?: string; tags?: string[]; image?: string };
+export type Project = {
+  summary?: string;
+  slug: string;
+  title: string;
+  description: string;
+  year?: string;
+  tags?: string[];
+  image?: string;
+};
 
 export const projects: Project[] = [
   {
@@ -7,15 +15,16 @@ export const projects: Project[] = [
     description:
       "Web-based inventory management application designed for manage and tracking office supplies & pallet labels.",
     year: "2026",
-    image: "/img/salapa-qc.webp",
+    image: "/img/projects/salapa-qc.webp",
     tags: ["Next.js", "Supabase", "Codex", "Vercel"],
   },
   {
     slug: "papais-cctv",
+    summary: "Web-based CCTV monitoring",
     title: "Papais CCTV",
     description: "Web-based CCTV monitoring platform untuk mendukung pemantauan kamera CCTV.",
     year: "2026",
-    image: "/img/papais-cctv.webp",
+    image: "/img/projects/papais-cctv.webp",
     tags: ["React.js", "Go Fiber", "Mongo DB", "RESTful API", "VPS"],
   },
   {
@@ -23,7 +32,7 @@ export const projects: Project[] = [
     title: "Web Company Profile",
     description: "Website company profile untuk Dinas Komunikasi dan Informatika Kabupaten Purwakarta",
     year: "2025",
-    image: "/img/company-profile.webp",
+    image: "/img/projects/company-profile.webp",
     tags: ["React.js", "Laravel", "MySQL"],
   },
   {
@@ -31,7 +40,7 @@ export const projects: Project[] = [
     title: "Siskeudes",
     description: "Pengembangan & integrasi sistem yang menghubungkan aplikasi berbasis web dengan aplikasi windows",
     year: "2025",
-    image: "/img/siskeudes.webp",
+    image: "/img/projects/siskeudes.webp",
     tags: ["Laravel", "Guacamole"],
   },
   {
@@ -46,7 +55,7 @@ export const projects: Project[] = [
     title: "Elfume",
     description: "Aplikasi E-commerce untuk mendukung penjualan produk parfum secara online berbasis android",
     year: "2025",
-    image: "/img/elfume.webp",
+    image: "/img/projects/elfume.webp",
     tags: ["Flutter", "Kotlin", "Go Fiber", "MongoDB"],
   },
   {

@@ -11,6 +11,6 @@ const titles = [
 
 export const certificates = titles.map((title, i) => ({
   title,
-  image: `/img/cert${i + 1}.webp`,
+  image: `/img/education/certificates/cert${i + 1}.webp`,
   pdf: `/certificates/cert${i + 1}.pdf`,
 }));

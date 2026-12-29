@@ -29,10 +29,12 @@ async function convert(input, name, max) {
 }
 
 await mkdir(OUT, { recursive: true });
-for (const file of await readdir(SRC)) {
+for (const file of await readdir(SRC, { recursive: true })) {
   if (!/\.(png|jpe?g)$/i.test(file)) continue;
-  const name = path.parse(file).name;
+  const { dir, name } = path.parse(file);
   const input = path.join(SRC, file);
-  await convert(input, name, sizes.find(([re]) => re.test(name))[1]);
-  if (thumbs.test(name)) await convert(input, `${name}-thumb`, 480);
+  await mkdir(path.join(OUT, dir), { recursive: true });
+  const target = path.join(dir, name);
+  await convert(input, target, sizes.find(([re]) => re.test(name))[1]);
+  if (thumbs.test(name)) await convert(input, `${target}-thumb`, 480);
 }

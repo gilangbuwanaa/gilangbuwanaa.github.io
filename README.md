@@ -1,29 +1,17 @@
-[# Next.js Skeleton](https://github.com/gilangbuwanaa/nextskel)
+# Portofolio Gilang Andhika Buwana
 
-Template untuk memulai aplikasi SaaS atau website statis. Clone, atur konfigurasi, lalu kembangkan.
+Situs statis (Next.js 16, Tailwind CSS 4) di https://gilangbuwanaa.github.io/
 
-## Daftar isi
-
-- [Mulai cepat](docs/MULAI.md)
-- [Komponen UI](docs/KOMPONEN.md)
-- [Menambah fitur dan REST API](docs/API.md)
-- [Tooling dan testing](docs/TOOLING.md)
-
-## Stack
-
-| Kebutuhan   | Pilihan                                |
-| ----------- | -------------------------------------- |
-| Framework   | Next.js 16, TypeScript                 |
-| Styling     | Tailwind CSS 4, lucide-react           |
-| Database    | MySQL (Prisma) atau MongoDB (Mongoose) |
-| Autentikasi | Better Auth                            |
-
-## Struktur
+Perintah: `pnpm dev`, `pnpm check`, `pnpm build`, `pnpm images` (optimasi gambar).
 
 ```
-src/
-  app/             halaman dan REST API
-  components/ui/   komponen reusable
-  config/          nama aplikasi dan font
-  server/          auth, database, repository
+src/app/            route
+src/components/     ui (umum), layout, home, education, experiences, projects
+src/hooks/          logika bersama
+src/data/           isi teks
+src/styles/         token warna, tema, efek, aksesibilitas
+assets/img/         gambar asli, dikelompokkan per halaman
+public/img/         hasil WebP (struktur sama)
 ```
+
+Tema gelap: set `themeToggle: true` di `src/config/app.ts`.

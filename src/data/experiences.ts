@@ -1,5 +1,5 @@
 // Foto: taruh di assets/img, lalu jalankan `node scripts/optimize-images.mjs`
-const photos = (name: string) => [1, 2, 3].map((n) => `/img/${name}${n}.webp`);
+const photos = (name: string) => [1, 2, 3].map((n) => `/img/experiences/${name}${n}.webp`);
 
 export const experiences = [
   {

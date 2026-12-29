@@ -1,4 +1,4 @@
-import { StatusScreen, statuses, type StatusCode } from "@/components/status-screen";
+import { StatusScreen, statuses, type StatusCode } from "@/components/layout/status-screen";
 
 export const dynamicParams = false;
 

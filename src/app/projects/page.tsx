@@ -1,4 +1,4 @@
-import { ProjectsView } from "@/components/screens/projects-view";
+import { ProjectsView } from "@/components/projects/projects-view";
 
 export const metadata = { title: "Projects ✧ Gilang Portofolio" };
 
