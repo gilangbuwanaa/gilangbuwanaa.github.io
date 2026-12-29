@@ -22,7 +22,7 @@ export function HomeMenu({ active, onSelect }: { active: MenuId; onSelect: (id: 
             "flex gap-4 p-4 text-left text-xl hover:cursor-pointer",
             active === item.id
               ? "rounded-sm bg-primary font-extrabold text-on-primary"
-              : "border-b border-line font-medium hover:bg-blue-200",
+              : "holo-hover rounded-sm border-b border-line font-medium",
           )}
         >
           <span>0{index + 1}</span>

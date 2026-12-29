@@ -24,7 +24,8 @@ export function StatusScreen({ code, action }: { code: StatusCode; action?: Reac
       <p aria-hidden className="absolute text-[clamp(9rem,42vw,22rem)] leading-none font-bold select-none">
         {code}
       </p>
-      <TiltCard className="relative z-10 max-w-sm translate-y-10" max={8}>
+      <TiltCard className="relative z-10 max-w-sm translate-y-10" max={8} shineClassName="rounded-2xl">
+        {" "}
         <div className="grid justify-items-center gap-4 rounded-2xl border border-white/20 bg-linear-to-b from-glass from-60% to-glass-tint px-6 py-10 text-center text-white backdrop-blur-xl">
           <h1 className="text-xl font-semibold">
             Oops

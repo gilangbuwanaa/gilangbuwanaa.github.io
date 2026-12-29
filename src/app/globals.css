@@ -106,3 +106,109 @@ html[data-motion="reduce"] .will-change-transform {
     scrollbar-color: var(--fg) var(--on-primary);
   }
 }
+
+/* Tempel di bagian bawah src/app/globals.css */
+
+:root {
+  --holo-pink: #ff8ae2;
+  --holo-violet: #a9a2ff;
+  --holo-cyan: #6ee7f9;
+  --holo-mint: #8dffc4;
+  --holo-yellow: #fff19a;
+  --holo-strength: 0.5; /* besarkan agar warnanya lebih kuat */
+}
+
+.holo-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none; /* klik tetap tembus ke kartu */
+  opacity: 0;
+  transition:
+    opacity 0.35s ease,
+    background-position 0.15s ease-out;
+}
+
+/* Pita pelangi yang bergeser mengikuti kursor */
+.holo-color {
+  background-image: repeating-linear-gradient(
+    115deg,
+    transparent 0%,
+    var(--holo-pink) 6%,
+    var(--holo-violet) 11%,
+    var(--holo-cyan) 16%,
+    var(--holo-mint) 21%,
+    var(--holo-yellow) 26%,
+    transparent 34%,
+    transparent 42%
+  );
+  background-size: 250% 250%;
+  background-position: var(--mx, 50%) var(--my, 50%);
+  mix-blend-mode: multiply; /* terlihat di atas kartu terang */
+}
+
+/* Pantulan cahaya putih di posisi kursor */
+.holo-glare {
+  background-image: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgb(255 255 255 / 0.7),
+    rgb(255 255 255 / 0.15) 25%,
+    transparent 50%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .holo-group:hover .holo-color {
+    opacity: var(--holo-strength);
+  }
+  .holo-group:hover .holo-glare {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-layer {
+    transition: none;
+    background-position: 50% 50%;
+  }
+  .holo-glare {
+    display: none;
+  }
+}
+
+html[data-motion="reduce"] .holo-glare,
+html[data-contrast="high"] .holo-layer {
+  display: none;
+}
+
+.holo-hover {
+  background-image: linear-gradient(
+    115deg,
+    transparent 34%,
+    var(--holo-pink) 39%,
+    var(--holo-violet) 45%,
+    var(--holo-cyan) 50%,
+    var(--holo-mint) 55%,
+    var(--holo-yellow) 61%,
+    transparent 66%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  transition: background-position 0.5s ease;
+}
+
+@media (hover: hover) {
+  .holo-hover:hover {
+    background-position: 50% 0;
+  }
+}
+
+.holo-hover:focus-visible {
+  background-position: 50% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-hover {
+    transition: none;
+  }
+}
