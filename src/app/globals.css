@@ -49,6 +49,8 @@
   --font-sans: var(--font-app), system-ui, sans-serif;
   --color-glass: var(--glass);
   --color-glass-tint: var(--glass-tint);
+  --color-glow-violet: #35106b;
+  --color-glow-blue: #0019ff;
 }
 
 body {
@@ -81,5 +83,26 @@ html[data-motion="reduce"] .will-change-transform {
     to {
       transform: rotate(360deg);
     }
+  }
+}
+
+.scrollbar-holo::-webkit-scrollbar {
+  height: 14px;
+}
+.scrollbar-holo::-webkit-scrollbar-track {
+  background: var(--on-primary);
+  border-radius: 999px;
+}
+.scrollbar-holo::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #000, #35106b, #0019ff);
+  border: 3px solid var(--on-primary);
+  border-radius: 999px;
+}
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  .scrollbar-holo {
+    scrollbar-width: thin;
+    scrollbar-color: var(--fg) var(--on-primary);
   }
 }
