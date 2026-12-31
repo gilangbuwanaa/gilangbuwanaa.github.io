@@ -21,12 +21,12 @@ export function HomeView() {
 
   return (
     <section className="mx-auto grid w-full max-w-7xl gap-8 lg:h-[calc(100dvh-9rem)] lg:min-h-120 lg:grid-cols-[auto_minmax(0,1fr)_21rem]">
-      <div className="flex flex-col gap-12 lg:w-72 lg:self-center">
+      <div className="order-2 flex flex-col gap-12 lg:order-1 lg:w-72 lg:self-center">
         <HomeMenu active={view} onSelect={select} />
         <StatusCard />
       </div>
 
-      <div className="relative h-112 lg:h-full">
+      <div className="relative hidden h-112 lg:order-2 lg:block lg:h-full">
         <Image
           src="/img/home/home-bg-img.webp"
           alt="Gilang Andhika Buwana"
@@ -37,7 +37,9 @@ export function HomeView() {
         />
       </div>
 
-      <div className="lg:self-center">{view === "profile" ? <ProfileCard /> : <SocialsCard />}</div>
+      <div className="order-1 w-full min-w-0 lg:order-3 lg:self-center">
+        {view === "profile" ? <ProfileCard /> : <SocialsCard />}
+      </div>
 
       <Modal open={modal === "settings"} onClose={close} title="Accessibility">
         {modal === "settings" && <AccessibilitySettings />}

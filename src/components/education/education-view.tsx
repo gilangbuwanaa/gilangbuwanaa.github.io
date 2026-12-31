@@ -22,25 +22,30 @@ export function EducationView() {
 
   return (
     <div className="mx-auto grid max-w-7xl gap-8 px-4 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1fr_24rem] lg:gap-16">
-      <div className="relative h-[70svh] min-w-0 overflow-hidden lg:h-auto">
+      <div className="relative h-0 min-w-0 lg:h-auto">
         <div className="absolute top-1/2 left-[42%] aspect-square w-[min(80%,34rem)] -translate-1/2">
           <Image
             src="/img/education/ulbi-blur.webp"
             alt=""
             fill
-            className="animate-spin-slow object-contain motion-reduce:animate-none"
+            className="hidden animate-spin-slow object-contain motion-reduce:animate-none lg:block"
           />
         </div>
         <Image
           src="/img/education/person-toga.webp"
           alt="Gilang Andhika Buwana in graduation attire"
           fill
-          preload
-          className="object-contain object-bottom"
+          loading="lazy"
+          className="hidden object-contain object-bottom lg:block"
         />
         {active && "photos" in active && <OrganizationModal key={active.id} org={active} onClose={close} />}
         {active && "Cards" in active && (
-          <ScrollPanel key={active.id} label={active.label} onClose={close}>
+          <ScrollPanel
+            key={active.id}
+            label={active.label}
+            onClose={close}
+            mobileBackdropBlur={active.id === "certificates"}
+          >
             <active.Cards />
           </ScrollPanel>
         )}

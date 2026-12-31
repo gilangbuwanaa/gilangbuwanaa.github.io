@@ -6,7 +6,7 @@ export function ResearchCards() {
   return research.map((item, i) => (
     <article
       key={item.title}
-      className="flex h-full w-[min(23rem,85%)] shrink-0 snap-start flex-col overflow-y-auto rounded-2xl bg-linear-to-b from-glass via-glass to-glass-tint p-5 text-on-glass backdrop-blur-2xl"
+      className="flex h-full w-[min(23rem,100%)] min-w-0 shrink-0 snap-start flex-col overflow-y-auto rounded-2xl bg-linear-to-b from-glass via-glass to-glass-tint p-4 text-on-glass backdrop-blur-2xl sm:p-5"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -21,7 +21,7 @@ export function ResearchCards() {
         {item.metrics.map((m) => (
           <div key={m.label} className="flex flex-col-reverse">
             <dt className="text-xs font-semibold">{m.label}</dt>
-            <dd className="text-6xl font-bold">{m.value}</dd>
+            <dd className="text-4xl font-bold sm:text-6xl">{m.value}</dd>
           </div>
         ))}
       </dl>

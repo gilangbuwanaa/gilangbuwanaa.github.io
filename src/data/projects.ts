@@ -48,6 +48,7 @@ export const projects: Project[] = [
     title: "Helpdesk ULBI",
     description: "Web-based Helpdesk System untuk mendukung layanan akademik Mahasiswa dan Dosen",
     year: "2024",
+    image: "/img/projects/helpdesk-ulbi.webp",
     tags: ["Node.js", "Go Fiber", "MongoDB", "Restful API", "JWT"],
   },
   {
@@ -64,6 +65,7 @@ export const projects: Project[] = [
     description:
       "Katalog musik online yang memanfaatkan deezer API untuk menampilkan daftar musik dan album secara real-time",
     year: "2023",
+    image: "/img/projects/godeez.webp",
     tags: ["Go Gin", "MySQL"],
   },
 ];

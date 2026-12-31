@@ -31,7 +31,7 @@ export function OrganizationModal({ org, onClose }: { org: Organization; onClose
     <div
       role="dialog"
       aria-label={org.fullName}
-      className="fixed inset-4 z-20 flex flex-col justify-center gap-3 overflow-y-auto rounded-xl border border-surface/60 bg-linear-to-b from-fg/25 via-fg/20 to-surface/60 p-4 backdrop-blur-2xl lg:absolute lg:inset-x-0 lg:top-4 lg:bottom-10 lg:p-6 scrollbar-none"
+      className="fixed inset-x-4 top-1/2 z-20 flex h-fit max-h-[calc(100dvh-2rem)] -translate-y-1/2 flex-col justify-center gap-3 overflow-y-auto rounded-xl border border-surface/60 bg-linear-to-b from-fg/25 via-fg/20 to-surface/60 p-4 backdrop-blur-2xl scrollbar-none lg:absolute lg:top-4 lg:bottom-10 lg:h-auto lg:max-h-none lg:translate-y-0 lg:p-6"
     >
       <div className="flex items-start justify-between gap-4">
         <div>

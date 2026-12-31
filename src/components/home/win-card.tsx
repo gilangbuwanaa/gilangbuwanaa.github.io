@@ -5,7 +5,7 @@ type Props = { image: string; alt: string; subtitle: ReactNode; children: ReactN
 
 export function WinCard({ image, alt, subtitle, children }: Props) {
   return (
-    <TiltCard className="max-w-82" shineClassName="rounded-sm">
+    <TiltCard className="w-full max-w-none lg:max-w-82" shineClassName="rounded-sm">
       <div className="w-full rounded-sm border border-fg/15 bg-surface/10 px-5 pt-5 pb-3 shadow-(--shadow-card)">
         <div className="flex gap-3 border-b border-fg/20 pb-2.5">
           <img className="size-20 shrink-0 rounded object-cover" src={image} alt={alt} />

@@ -3,7 +3,17 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { useHorizontalScroll } from "@/hooks/use-horizontal-scroll";
 
-export function ScrollPanel({ label, onClose, children }: { label: string; onClose: () => void; children: ReactNode }) {
+export function ScrollPanel({
+  label,
+  onClose,
+  children,
+  mobileBackdropBlur = false,
+}: {
+  label: string;
+  onClose: () => void;
+  children: ReactNode;
+  mobileBackdropBlur?: boolean;
+}) {
   const track = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -15,7 +25,13 @@ export function ScrollPanel({ label, onClose, children }: { label: string; onClo
   useHorizontalScroll(track);
 
   return (
-    <div role="dialog" aria-label={label} className="fixed inset-4 z-20 lg:absolute lg:inset-x-0 lg:top-4 lg:bottom-10">
+    <div
+      role="dialog"
+      aria-label={label}
+      className={`fixed inset-4 z-20 lg:absolute lg:inset-x-0 lg:top-4 lg:bottom-10 ${
+        mobileBackdropBlur ? "backdrop-blur-sm lg:backdrop-blur-none" : ""
+      }`}
+    >
       <div
         ref={track}
         tabIndex={0}
@@ -27,7 +43,7 @@ export function ScrollPanel({ label, onClose, children }: { label: string; onClo
         type="button"
         onClick={onClose}
         aria-label="Close"
-        className="absolute top-2 right-2 rounded-full bg-surface p-2 shadow lg:hidden"
+        className="absolute top-2 right-2 z-30 rounded-full bg-surface p-2 shadow lg:hidden"
       >
         <X className="size-5" />
       </button>
